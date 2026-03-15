@@ -1,0 +1,499 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pauline and Ng Dental Clinic</title>
+  <meta name="description" content="Pauline and Ng Dental Clinic — scaling, fillings, whitening promo, crowns, implants, braces and more. Book via WhatsApp 016-340 3382." />
+  <style>
+    :root{
+      --teal:#12b7b0; /* logo teal */
+      --teal2:#0aa3a0;
+      --ink:#0f172a;
+      --muted:#475569;
+      --bg:#f4fbfb;
+      --card:#ffffff;
+      --border: rgba(15,23,42,.10);
+      --shadow: 0 16px 40px rgba(2,6,23,.10);
+      --radius: 18px;
+      --ring: rgba(18,183,176,.22);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--ink);
+      background:
+        radial-gradient(1200px 520px at 12% -10%, rgba(18,183,176,.18), transparent 60%),
+        radial-gradient(900px 500px at 86% 0%, rgba(10,163,160,.14), transparent 60%),
+        var(--bg);
+    }
+    a{color:inherit}
+    .container{max-width:1120px;margin:0 auto;padding:22px}
+
+    /* Top promo */
+    .promo-banner{
+      background: linear-gradient(135deg,var(--teal),var(--teal2));
+      color:#fff;
+      font-weight:900;
+      text-align:center;
+      padding:12px 14px;
+    }
+    .promo-banner .pill{
+      display:inline-block;
+      background:rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.28);
+      padding:6px 10px;
+      border-radius:999px;
+      margin:6px 6px 0;
+      font-size:14px;
+    }
+
+    /* Header */
+    header{
+      position:sticky;top:0;z-index:50;
+      backdrop-filter: blur(10px);
+      background: rgba(244,251,251,.82);
+      border-bottom:1px solid rgba(15,23,42,.06);
+    }
+    .head{display:flex;align-items:center;justify-content:space-between;gap:14px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .brand img{height:86px;width:auto;display:block}
+    nav{display:flex;gap:10px;flex-wrap:wrap}
+    nav a{
+      text-decoration:none;
+      font-weight:900;
+      color:var(--muted);
+      padding:10px 12px;border-radius:12px;
+    }
+    nav a:hover{background:rgba(18,183,176,.12);color:var(--ink)}
+
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:10px;
+      padding:12px 14px;border-radius:14px;border:1px solid var(--border);
+      background:var(--card);box-shadow: 0 10px 22px rgba(2,6,23,.06);
+      font-weight:1000;text-decoration:none;
+      transition: transform .08s ease;
+    }
+    .btn:hover{transform:translateY(-1px)}
+    .btn-primary{
+      background: linear-gradient(135deg,var(--teal),var(--teal2));
+      color:white;border:none;
+    }
+
+    /* Hero */
+    .hero{padding:26px 0 8px}
+    .hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:18px;align-items:stretch}
+    .card{
+      background: rgba(255,255,255,.92);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+      padding:22px;
+    }
+    h1{margin:0;font-size:40px;line-height:1.1;letter-spacing:-.6px}
+    p{margin:0;color:var(--muted);line-height:1.65}
+    .note{
+      margin-top:14px;
+      padding:12px 14px;border-radius:14px;
+      background: rgba(18,183,176,.10);
+      border:1px solid rgba(18,183,176,.20);
+      color:#0b3b39;font-weight:900;
+    }
+    .small{font-size:12px;color:#64748b}
+    .strike{text-decoration:line-through;color:#64748b;font-weight:900}
+    .price-big{font-size:28px;font-weight:1000;letter-spacing:-.4px}
+
+    /* Sections */
+    .section{padding:18px 0}
+    .section h2{margin:0 0 8px;font-size:28px;letter-spacing:-.2px}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+    .service h4{margin:10px 0 6px;font-size:18px}
+    .service ul{margin:0;padding-left:18px;color:var(--muted);line-height:1.65}
+    .tag{display:inline-block;margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(15,23,42,.04);border:1px solid rgba(15,23,42,.06);font-weight:1000}
+    .img{width:100%;border-radius:14px;border:1px solid rgba(15,23,42,.06);box-shadow:0 10px 22px rgba(2,6,23,.06);}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:14px}
+    .line{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 12px;border-radius:14px;border:1px solid rgba(15,23,42,.06);background: rgba(255,255,255,.72);}
+    .line b{font-weight:1000}
+    .addr{white-space:pre-line;font-weight:1000}
+
+    .floating-wa{
+      position:fixed;right:18px;bottom:18px;z-index:60;
+      background:#25D366;
+      color:white;border:none;border-radius:999px;
+      padding:14px 16px;font-weight:1000;text-decoration:none;
+      box-shadow: 0 18px 35px rgba(2,6,23,.18);
+      display:flex;align-items:center;gap:10px;
+    }
+    .floating-wa:focus{outline:4px solid var(--ring);outline-offset:2px}
+    footer{padding:22px 0 44px;color:#64748b}
+
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      h1{font-size:34px}
+      nav{display:none}
+      .brand img{height:86px;width:auto;display:block}
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-banner">
+    🔥 Teeth Whitening Promo (Valid till March 20th)
+    <div>
+      <span class="pill">Express: RM400 → <b>RM358</b></span>
+      <span class="pill">3 Cycle: RM1000 → <b>RM858</b></span>
+    </div>
+  </div>
+
+  <header>
+    <div class="container head">
+      <div class="brand" style="min-width:180px">
+        <img src="logo.png" alt="" />
+      </div>
+      <nav>
+        <a href="#services">Services</a>
+        <a href="#pricing">Pricing</a>
+        
+        
+        
+        <a href="#appointment">Appointment</a>
+        <a href="#address">Address</a>
+        <a href="#contact">Book</a>
+      </nav>
+      <a class="btn btn-primary" href="https://wa.me/60163403382" target="_blank" rel="noopener">
+        WhatsApp: 016-340 3382
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="top">
+      <div class="hero-grid">
+        <div class="card">
+          <h1>Modern dental care for a healthier, brighter smile.</h1>
+          <p style="margin-top:10px">
+            Pauline and Ng Dental Clinic provides preventive, restorative, cosmetic and orthodontic treatments
+            with friendly care and transparent pricing.
+          </p>
+
+          <div class="note">
+            Opening Hours: <b>9AM – 6PM Daily</b> (Closed on selected public holidays)
+          </div>
+
+          <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn btn-primary" href="https://wa.me/60163403382?text=Hi%20Pauline%20and%20Ng%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">Book on WhatsApp</a>
+            <a class="btn" href="#services">View Services</a>
+          </div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg, rgba(18,183,176,.16), rgba(10,163,160,.08)); border:1px solid rgba(18,183,176,.22);">
+          <h3 style="margin:0 0 10px">Whitening Promo</h3>
+          <p class="small" style="margin-bottom:12px">Promo valid till <b>March 20th</b>.</p>
+
+          <div class="line">
+            <span><b>Express Whitening</b><div class="small">Normal <span class="strike">RM400</span></div></span>
+            <span class="price-big">RM358</span>
+          </div>
+          <div style="height:10px"></div>
+          <div class="line">
+            <span><b>3 Cycle Whitening</b><div class="small">Normal <span class="strike">RM1000</span></div></span>
+            <span class="price-big">RM858</span>
+          </div>
+
+          <div style="margin-top:14px">
+            <a class="btn btn-primary" href="https://wa.me/60163403382" target="_blank" rel="noopener">Claim Promo on WhatsApp</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <h2>Dental Services</h2>
+      <p>Key treatments and common procedures offered at our clinic.</p>
+
+      <div class="grid">
+        <div class="card service">
+          <img class="img" src="images/scaling.png" alt="Teeth Scaling" />
+          <h4>Teeth Scaling</h4>
+          <ul>
+            <li>Remove plaque & tartar</li>
+            <li>Freshen your breath</li>
+            <li>Keep gums healthy</li>
+          </ul>
+          <div class="tag">RM130 – RM200</div>
+        </div>
+
+        <div class="card service">
+          <img class="img" src="images/filling.png" alt="Dental Filling" />
+          <h4>Dental Filling</h4>
+          <ul>
+            <li>Repair cavities</li>
+            <li>Tooth-coloured fillings</li>
+            <li>Protect your tooth structure</li>
+          </ul>
+          <div class="tag">RM130 – RM200</div>
+        </div>
+
+        <div class="card service">
+          <img class="img" src="images/whitening.png" alt="Teeth Whitening" />
+          <h4>Teeth Whitening</h4>
+          <ul>
+            <li>Remove stains & discoloration</li>
+            <li>Brighten your smile</li>
+            <li>Professional and safe treatment</li>
+          </ul>
+          <div class="tag">Promo: RM358 / RM858</div>
+        </div>
+
+        <div class="card service">
+          <img class="img" src="images/crown.png" alt="Dental Crown" />
+          <h4>Dental Crown</h4>
+          <ul>
+            <li>Restore & protect your tooth</li>
+            <li>Strengthen damaged teeth</li>
+            <li>Looks & feels natural</li>
+          </ul>
+          <div class="tag">RM1000 – RM1600</div>
+        </div>
+
+        <div class="card service">
+          <img class="img" src="images/implant.png" alt="Dental Implant" />
+          <h4>Dental Implant</h4>
+          <ul>
+            <li>Permanent solution for missing teeth</li>
+            <li>Look & function like natural teeth</li>
+            <li>Durable and stable</li>
+          </ul>
+          <div class="tag">RM6000 – RM7000</div>
+        </div>
+
+        <div class="card service">
+          <img class="img" src="images/braces.png" alt="Braces" />
+          <h4>Braces</h4>
+          <ul>
+            <li>Straighten teeth alignment</li>
+            <li>Improve bite and function</li>
+            <li>Better long-term oral health</li>
+          </ul>
+          <div class="tag">Starting from RM6000</div>
+        </div>
+
+        <div class="card service">
+          <img class="img" src="images/whitening_prices.png" alt="Whitening Prices" />
+          <h4>Whitening Prices</h4>
+          <ul>
+            <li>Express Whitening: <b>RM358</b></li>
+            <li>3 Cycle Whitening: <b>RM858</b></li>
+            <li>Promo valid till <b>March 20th</b></li>
+          </ul>
+          <div class="tag">WhatsApp to book</div>
+        </div>
+
+        <div class="card service">
+          <h4>Other Treatments</h4>
+          <ul>
+            <li>Dental Check-up & Consultation</li>
+            <li>Fluoride Treatment</li>
+            <li>Dental X-Ray</li>
+            <li>Root Canal Treatment</li>
+            <li>Dental Bridge</li>
+            <li>Dentures</li>
+            <li>Wisdom Tooth Removal</li>
+            <li>Tooth Extraction</li>
+            <li>Children Dentistry</li>
+            <li>Emergency Dental Care</li>
+            <li>Mouth Guard / Night Guard</li>
+            <li>Gum Treatment</li>
+          </ul>
+          <div class="tag">Ask us on WhatsApp</div>
+        </div>
+
+        <div class="card service">
+          <h4>Book Easily</h4>
+          <p>Message us and we’ll reply with available appointment slots.</p>
+          <div style="margin-top:12px">
+            <a class="btn btn-primary" href="https://wa.me/60163403382" target="_blank" rel="noopener">WhatsApp: 016-340 3382</a>
+          </div>
+          <div class="small" style="margin-top:10px">*Final fees depend on assessment.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Pricing</h2>
+      <p>Quick reference pricing (final fees depend on assessment).</p>
+
+      <div class="two">
+        <div class="card">
+          <h3 style="margin:0 0 10px">Key Treatments</h3>
+          <div class="line"><span><b>Teeth Scaling</b></span><span><b>RM130 – RM200</b></span></div>
+          <div style="height:10px"></div>
+          <div class="line"><span><b>Dental Filling</b></span><span><b>RM130 – RM200</b></span></div>
+          <div style="height:10px"></div>
+          <div class="line"><span><b>Dental Crown</b></span><span><b>RM1000 – RM1600</b></span></div>
+          <div style="height:10px"></div>
+          <div class="line"><span><b>Dental Implant</b></span><span><b>RM6000 – RM7000</b></span></div>
+          <div style="height:10px"></div>
+          <div class="line"><span><b>Braces</b></span><span><b>Starting from RM6000</b></span></div>
+          <div class="small" style="margin-top:10px">Prices in Malaysian Ringgit (RM).</div>
+        </div>
+
+        <div class="card" style="background:linear-gradient(135deg, rgba(18,183,176,.16), rgba(10,163,160,.08)); border:1px solid rgba(18,183,176,.22);">
+          <h3 style="margin:0 0 10px">Whitening Promo</h3>
+          <div class="small">Promo valid till <b>March 20th</b></div>
+
+          <div style="margin-top:12px" class="line">
+            <span><b>Express Whitening</b><div class="small">Normal <span class="strike">RM400</span></div></span>
+            <span class="price-big">RM358</span>
+          </div>
+          <div style="height:10px"></div>
+          <div class="line">
+            <span><b>3 Cycle Whitening</b><div class="small">Normal <span class="strike">RM1000</span></div></span>
+            <span class="price-big">RM858</span>
+          </div>
+
+          <div style="margin-top:14px">
+            <a class="btn btn-primary" href="https://wa.me/60163403382" target="_blank" rel="noopener">Ask About Whitening</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
+    
+    
+
+    
+
+    <section class="section" id="appointment">
+      <h2>Online Appointment Request</h2>
+      <p>Fill in the form and it will open WhatsApp with your details (no login needed).</p>
+
+      <div class="card" style="margin-top:14px">
+        <form id="apptForm" style="display:grid;gap:12px">
+          <div style="display:grid;gap:8px">
+            <label style="font-weight:900">Full Name</label>
+            <input required name="name" placeholder="Your name" style="padding:12px 14px;border-radius:14px;border:1px solid rgba(15,23,42,.12);font-size:14px">
+          </div>
+
+          <div style="display:grid;gap:8px">
+            <label style="font-weight:900">Preferred Date</label>
+            <input required name="date" type="date" style="padding:12px 14px;border-radius:14px;border:1px solid rgba(15,23,42,.12);font-size:14px">
+          </div>
+
+          <div style="display:grid;gap:8px">
+            <label style="font-weight:900">Preferred Time</label>
+            <select required name="time" style="padding:12px 14px;border-radius:14px;border:1px solid rgba(15,23,42,.12);font-size:14px">
+              <option value="">Select a time</option>
+              <option>9:00 AM</option><option>10:00 AM</option><option>11:00 AM</option>
+              <option>12:00 PM</option><option>1:00 PM</option><option>2:00 PM</option>
+              <option>3:00 PM</option><option>4:00 PM</option><option>5:00 PM</option>
+            </select>
+          </div>
+
+          <div style="display:grid;gap:8px">
+            <label style="font-weight:900">Treatment</label>
+            <select required name="service" style="padding:12px 14px;border-radius:14px;border:1px solid rgba(15,23,42,.12);font-size:14px">
+              <option value="">Select a service</option>
+              <option>Check-up & Consultation</option>
+              <option>Teeth Scaling</option>
+              <option>Dental Filling</option>
+              <option>Teeth Whitening (Express / 3 Cycle)</option>
+              <option>Dental Crown</option>
+              <option>Dental Implant</option>
+              <option>Braces</option>
+              <option>Wisdom Tooth / Extraction</option>
+              <option>Root Canal Treatment</option>
+              <option>Others</option>
+            </select>
+          </div>
+
+          <div style="display:grid;gap:8px">
+            <label style="font-weight:900">Message (optional)</label>
+            <textarea name="msg" placeholder="Tell us briefly about your concern" rows="4" style="padding:12px 14px;border-radius:14px;border:1px solid rgba(15,23,42,.12);font-size:14px"></textarea>
+          </div>
+
+          <button class="btn btn-primary" type="submit" style="justify-self:start">Send via WhatsApp</button>
+          <div class="small">By submitting, WhatsApp will open with a prepared message to send to our clinic.</div>
+        </form>
+      </div>
+    </section>
+
+
+    <section class="section" id="address">
+      <h2>Clinic Address</h2>
+      <p>Visit us at:</p>
+      <div class="card" style="margin-top:14px">
+        <div style="font-weight:1000;font-size:18px;margin-bottom:8px">Pauline and Ng Dental Clinic</div>
+        <div class="addr">
+NO 39 JALAN 1/1A
+REGALIA BUSINESS CENTRE
+TAMAN SUBANG MEWAH 47620
+        </div>
+        <div class="note" style="margin-top:12px">
+          Opening Hours: <b>9AM – 6PM Daily</b><br/>
+          <span class="small" style="color:#0b3b39">Closed on selected public holidays</span>
+        </div>
+      </div>
+    </section>
+
+<section class="section" id="contact">
+      <h2>Book an Appointment</h2>
+      <p>Fastest way: WhatsApp us. We’ll reply with available slots.</p>
+
+      <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:14px">
+        <div>
+          <div style="font-weight:1000;font-size:18px">Pauline and Ng Dental Clinic</div>
+          <div class="small">WhatsApp: <b>016-340 3382</b></div>
+          <div class="small">Hours: 9AM – 6PM Daily (Closed on selected public holidays)</div>
+        </div>
+        <a class="btn btn-primary" href="https://wa.me/60163403382?text=Hi%20Pauline%20and%20Ng%20Dental%20Clinic%2C%20I%20would%20like%20to%20book%20an%20appointment." target="_blank" rel="noopener">
+          Chat on WhatsApp
+        </a>
+      </div>
+
+      <footer class="small">© <span id="year"></span> Pauline and Ng Dental Clinic. All rights reserved.</footer>
+    </section>
+  </main>
+
+  <a class="floating-wa" href="https://wa.me/60163403382" target="_blank" rel="noopener" aria-label="WhatsApp Pauline and Ng Dental Clinic">
+    💬 WhatsApp
+  </a>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+  <script>
+    // Appointment form -> WhatsApp prefilled message
+    (function(){
+      const form = document.getElementById('apptForm');
+      if(!form) return;
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        const fd = new FormData(form);
+        const name = fd.get('name') || '';
+        const date = fd.get('date') || '';
+        const time = fd.get('time') || '';
+        const service = fd.get('service') || '';
+        const msg = fd.get('msg') || '';
+        const text =
+          `Hi Pauline and Ng Dental Clinic, I would like to book an appointment.%0A%0A` +
+          `Name: ${encodeURIComponent(name)}%0A` +
+          `Preferred Date: ${encodeURIComponent(date)}%0A` +
+          `Preferred Time: ${encodeURIComponent(time)}%0A` +
+          `Treatment: ${encodeURIComponent(service)}%0A` +
+          (msg ? (`Message: ${encodeURIComponent(msg)}%0A`) : '') +
+          `%0AThank you.`;
+        window.open('https://wa.me/60163403382?text=' + text, '_blank');
+      });
+    })();
+  </script>
+</body>
+</html>
